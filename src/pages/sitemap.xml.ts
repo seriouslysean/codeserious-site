@@ -3,7 +3,6 @@ import { allTags, getPosts, htmlDate, postUrl, tagSlug } from "../lib/posts";
 import { site } from "../lib/site";
 import { escapeXml } from "../lib/feed";
 
-export const prerender = true;
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();

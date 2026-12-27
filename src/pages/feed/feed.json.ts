@@ -3,7 +3,6 @@ import { getPosts, postUrl } from "../../lib/posts";
 import { site } from "../../lib/site";
 import { postHtml, rfc3339 } from "../../lib/feed";
 
-export const prerender = true;
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();

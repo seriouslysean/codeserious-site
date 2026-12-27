@@ -2,11 +2,11 @@ import { site } from "./site";
 import type { Post } from "./posts";
 
 // The feed embeds each post as HTML. Astro keeps the rendered HTML on
-// each entry (getCollection with content), so the feed uses that
-// instead of rendering the markdown itself.
+// each entry, so the feed uses that instead of rendering the markdown
+// itself.
 export function postHtml(entry: Post): string {
 	if (!entry.rendered?.html) {
-		throw new Error(`No rendered HTML for ${entry.id}; load posts with content`);
+		throw new Error(`No rendered HTML for ${entry.id}`);
 	}
 	return absolutizeHtml(entry.rendered.html);
 }

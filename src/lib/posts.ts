@@ -27,7 +27,7 @@ export function transitionName(entry: Post): string {
 // locally (dev server, or BUILD_DRAFTS=true), as the old site did.
 export async function getPosts(): Promise<Post[]> {
 	const includeDrafts = import.meta.env.DEV || process.env.BUILD_DRAFTS === "true";
-	const posts = await getCollection("posts", { content: true });
+	const posts = await getCollection("posts");
 	return posts
 		.filter((post) => includeDrafts || !post.data.draft)
 		.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime());

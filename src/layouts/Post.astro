@@ -1,6 +1,6 @@
 ---
 import Base from "./Base.astro";
-import { formatDate, htmlDate, postUrl, transitionName, type Post } from "../lib/posts";
+import { formatDate, htmlDate, postUrl, tagSlug, transitionName, type Post } from "../lib/posts";
 
 interface Props {
 	post: Post;
@@ -20,7 +20,7 @@ const { post, previous, next } = Astro.props;
 				post.data.tags.map((tag) => (
 					<>
 						{" · "}
-						<a href={`/tags/${tag}/`}>{tag}</a>
+						<a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
 					</>
 				))
 			}

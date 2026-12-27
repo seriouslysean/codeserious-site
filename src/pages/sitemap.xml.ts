@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { allTags, getPosts, htmlDate, postUrl } from "../lib/posts";
+import { allTags, getPosts, htmlDate, postUrl, tagSlug } from "../lib/posts";
 import { site } from "../lib/site";
 import { escapeXml } from "../lib/feed";
 
@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
 		{ loc: `${site.url}/blog/` },
 		{ loc: `${site.url}/about/` },
 		{ loc: `${site.url}/tags/` },
-		...allTags(posts).map((tag) => ({ loc: `${site.url}/tags/${tag}/` })),
+		...allTags(posts).map((tag) => ({ loc: `${site.url}/tags/${tagSlug(tag)}/` })),
 	];
 
 	const body = `<?xml version="1.0" encoding="utf-8"?>

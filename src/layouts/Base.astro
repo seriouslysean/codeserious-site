@@ -15,6 +15,10 @@ const { title, description = site.description, current } = Astro.props;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+		/>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/png" href="/img/favicon.png" />

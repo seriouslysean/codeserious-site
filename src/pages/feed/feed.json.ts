@@ -7,18 +7,16 @@ export const prerender = true;
 
 export const GET: APIRoute = async () => {
 	const posts = await getPosts();
-	const items = await Promise.all(
-		posts.map(async (post) => {
-			const url = `${site.url}${postUrl(post)}`;
-			return {
-				id: url,
-				url,
-				title: post.data.title,
-				content_html: await postHtml(post),
-				date_published: rfc3339(post.data.date),
-			};
-		}),
-	);
+	const items = posts.map((post) => {
+		const url = `${site.url}${postUrl(post)}`;
+		return {
+			id: url,
+			url,
+			title: post.data.title,
+			content_html: postHtml(post),
+			date_published: rfc3339(post.data.date),
+		};
+	});
 
 	const body = JSON.stringify(
 		{

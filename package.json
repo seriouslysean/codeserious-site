@@ -3,13 +3,9 @@
 	"version": "2.1.2",
 	"description": "Website for codeserious.com.",
 	"scripts": {
-		"_clean": "rimraf _site/*",
-		"build": "npm run _clean && npx @11ty/eleventy",
-		"lint": "oxlint .",
-		"start": "npx @11ty/eleventy --serve --quiet",
-		"debug": "DEBUG=Eleventy* npx @11ty/eleventy",
-		"debugstart": "DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
-		"benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy"
+		"build": "astro build",
+		"dev": "astro dev",
+		"lint": "oxlint ."
 	},
 	"repository": {
 		"type": "git",
@@ -29,14 +25,10 @@
 	},
 	"homepage": "https://github.com/seriouslysean/codeserious-site#readme",
 	"devDependencies": {
-		"@11ty/eleventy": "^3.2.0",
-		"@11ty/eleventy-img": "^7.1.1",
-		"@11ty/eleventy-navigation": "^1.0.5",
-		"@11ty/eleventy-plugin-rss": "^4.0.1",
-		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
-		"luxon": "^3.7.2",
-		"markdown-it-anchor": "^10.1.0",
+		"@astrojs/markdown-remark": "^7.4.0",
+		"astro": "^7.5.3",
+		"marked": "^18.0.0",
 		"oxlint": "^1.99.0",
-		"rimraf": "^6.1.6"
+		"zod": "^4.6.7"
 	}
 }

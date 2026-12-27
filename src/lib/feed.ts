@@ -18,7 +18,7 @@ export async function postHtml(entry: Post): Promise<string> {
 }
 
 export function rfc3339(date: Date): string {
-	return date.toISOString().replace(/\.\d{3}Z$/, "Z");
+	return date.toISOString().replace(/\.\d{3}Z$/, "+00:00");
 }
 
 // Embedded post HTML keeps its tags, but a bare & in a link would break the

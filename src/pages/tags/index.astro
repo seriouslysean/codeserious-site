@@ -12,7 +12,7 @@ const tags = allTags(posts);
 		{
 			tags.map((tag) => (
 				<>
-					<h2>{tag}</h2>
+					<h2><a href={`/tags/${tag}/`}>{tag}</a></h2>
 					{postsForTag(posts, tag).map((post) => (
 						<p>
 							<a href={postUrl(post)}>{post.data.title}</a>

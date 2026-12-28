@@ -36,7 +36,6 @@ figcaption { color: var(--quiet); font-size: .95rem; margin-top: .5rem; }
 code { font: .88em var(--code); background: var(--well); padding: .1em .3em; border-radius: 3px; }
 pre { background: var(--well); padding: 1rem; overflow-x: auto; font: .9rem/1.55 var(--code); tab-size: 2; border-radius: 4px; }
 pre code { font: inherit; background: none; padding: 0; }
-pre b { color: var(--link); } pre i { color: var(--quiet); } pre s { color: var(--mark); text-decoration: none; }
 blockquote { margin-inline: 0; padding-left: 1rem; border-left: 4px solid var(--mark); }
 .next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .skip { position: absolute; left: -99rem; } .skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: .5rem; }
@@ -55,4 +54,14 @@ header { font-weight: 750; } nav a { font-weight: 400; }
 /* A link is a pale marker stroke on a thin line: the line keeps it visible, the paler stroke keeps the words crisp. */
 main a, footer a { text-decoration: none; background: linear-gradient(var(--pen-line), var(--pen-line)) 0 100% / 100% .09em no-repeat, linear-gradient(var(--pen), var(--pen)) 0 100% / 100% .5em no-repeat; }
 main a:hover, footer a:hover, .posts h2 a:hover { text-decoration: none; background-size: 100% .09em, 100% 100%; }
-pre b { color: var(--mark); } pre s { color: light-dark(#2f5d43, #9cbc9f); }
+/* Code colours for Astro's css-variables theme: keys and keywords in the
+   mark colour, values in green, comments quiet, the rest plain ink. */
+:root {
+  --astro-code-background: var(--well); --astro-code-foreground: var(--ink);
+  --astro-code-token-comment: var(--quiet);
+  --astro-code-token-keyword: var(--mark);
+  --astro-code-token-string-expression: light-dark(#2f5d43, #9cbc9f);
+  --astro-code-token-string: var(--ink); --astro-code-token-constant: var(--ink);
+  --astro-code-token-function: var(--ink); --astro-code-token-parameter: var(--ink);
+  --astro-code-token-link: var(--link);
+}

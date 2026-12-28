@@ -1,0 +1,46 @@
+---
+import Base from "./Base.astro";
+import { formatDate, htmlDate, postUrl, tagSlug, transitionName, type Post } from "../lib/posts";
+
+interface Props {
+	post: Post;
+	previous?: Post;
+	next?: Post;
+}
+
+const { post, previous, next } = Astro.props;
+---
+
+<Base title={post.data.title} description={post.data.description}>
+	<article>
+		<h1 style={`view-transition-name: ${transitionName(post)}`}>{post.data.title}</h1>
+		<p class="meta">
+			<time datetime={htmlDate(post.data.date)}>{formatDate(post.data.date)}</time>
+			{
+				post.data.tags.map((tag) => (
+					<>
+						{" · "}
+						<a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+					</>
+				))
+			}
+		</p>
+		<div class="body">
+			<slot />
+		</div>
+		{
+			previous && (
+				<p class="next">
+					Before this: <a href={postUrl(previous)}>{previous.data.title}</a>
+				</p>
+			)
+		}
+		{
+			next && (
+				<p class="next">
+					After this: <a href={postUrl(next)}>{next.data.title}</a>
+				</p>
+			)
+		}
+	</article>
+</Base>

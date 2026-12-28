@@ -1,0 +1,13 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostsList from "../../components/PostsList.astro";
+import { getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<Base title="Archive">
+	<h1>Archive</h1>
+	<div style="height: 2.5rem"></div>
+	<PostsList posts={posts} />
+</Base>

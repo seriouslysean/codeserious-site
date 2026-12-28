@@ -1,0 +1,25 @@
+---
+import { excerpt, formatDate, htmlDate, postUrl, transitionName, type Post } from "../lib/posts";
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<div class="posts">
+	{
+		posts.map((post) => (
+			<article>
+				<h2 style={`view-transition-name: ${transitionName(post)}`}>
+					<a href={postUrl(post)}>{post.data.title}</a>
+				</h2>
+				<p class="meta">
+					<time datetime={htmlDate(post.data.date)}>{formatDate(post.data.date)}</time>
+				</p>
+				<p>{excerpt(post)}</p>
+			</article>
+		))
+	}
+</div>

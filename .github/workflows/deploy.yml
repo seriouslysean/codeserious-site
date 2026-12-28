@@ -46,14 +46,14 @@ jobs:
       - name: Build the project
         run: npm run build
 
-      - name: Copy CNAME to the '_site' folder
-        run: cp CNAME _site/CNAME
+      - name: Copy CNAME to the 'dist' folder
+        run: cp CNAME dist/CNAME
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          # Upload _site directory
-          path: '_site'
+          # Upload dist directory
+          path: 'dist'
 
       - name: Deploy to GitHub Pages
         id: deployment

@@ -105,7 +105,6 @@ function designCode() {
 
 export default defineConfig({
 	site: "https://www.codeserious.com",
-	image: { layout: "constrained", responsiveStyles: true },
 	markdown: {
 		processor: unified({ smartypants: false, rehypePlugins: [headingTabindex] }),
 		shikiConfig: { transformers: [designCode()] },

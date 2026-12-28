@@ -6,9 +6,11 @@ tags:
     - github
     - automation
 ---
-![Half closed macbook pro with an orange, blue and pink wavy background and the keyboard reflecting on the screen.](./half-closed-laptop.jpg)
-
-<small><a href="https://unsplash.com/@eliezerpujols?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Eliezer Pujols</a> on <a href="https://unsplash.com/photos/turned-on-macbook-pro-WZjVZY9p9hQ?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a></small>
+<figure>
+  <img src="/img/half-closed-laptop.webp" alt="Half closed macbook pro with an orange, blue and pink wavy background and the keyboard reflecting on the screen." loading="eager" fetchpriority="high" decoding="async" width="1279" height="720">
+  <figcaption><a href="https://unsplash.com/@eliezerpujols?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Eliezer Pujols</a> on <a href="https://unsplash.com/photos/turned-on-macbook-pro-WZjVZY9p9hQ?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a>
+  </figcaption>
+</figure>
 
 ## The Problem
 

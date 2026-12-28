@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
 			home_page_url: site.url,
 			feed_url: `${site.url}/feed/feed.json`,
 			description: site.description,
-			author: { name: site.author.name, url: site.author.url },
+			authors: [{ name: site.author.name, url: site.author.url }],
 			items,
 		},
 		null,
@@ -33,6 +33,6 @@ export const GET: APIRoute = async () => {
 	);
 
 	return new Response(body, {
-		headers: { "Content-Type": "application/json; charset=utf-8" },
+		headers: { "Content-Type": "application/feed+json; charset=utf-8" },
 	});
 };

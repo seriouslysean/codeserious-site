@@ -61,7 +61,13 @@ main a:hover, footer a:hover, .posts h2 a:hover { text-decoration: none; backgro
   --astro-code-token-comment: var(--quiet);
   --astro-code-token-keyword: var(--mark);
   --astro-code-token-string-expression: light-dark(#2f5d43, #9cbc9f);
-  --astro-code-token-string: var(--ink); --astro-code-token-constant: var(--ink);
+  --astro-code-token-string: var(--ink); --astro-code-token-constant: var(--mark);
   --astro-code-token-function: var(--ink); --astro-code-token-parameter: var(--ink);
   --astro-code-token-link: var(--link);
 }
+/* Token weight and slant, as the sample shows: comments italic, keys and
+   constants bold. Shiki marks each token with its --astro-code-token-*
+   variable in the span's inline style, so these target that, not the tags. */
+pre span[style*="--astro-code-token-comment"] { font-style: italic; }
+pre span[style*="--astro-code-token-keyword"],
+pre span[style*="--astro-code-token-constant"] { font-weight: 700; }

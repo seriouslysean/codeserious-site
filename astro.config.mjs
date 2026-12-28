@@ -25,6 +25,6 @@ export default defineConfig({
 	site: "https://www.codeserious.com",
 	markdown: {
 		processor: unified({ smartypants: false, rehypePlugins: [headingTabindex] }),
-		shikiConfig: { theme: "css-variables", defaultColor: false, wrap: false },
+		shikiConfig: { theme: "css-variables" },
 	},
 });

@@ -43,6 +43,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm test
 
   # Squash-merges a Dependabot PR once the jobs above pass, if the update is a
   # patch or minor. The steps live in splitleafhq/.github. Majors and anything

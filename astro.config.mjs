@@ -21,8 +21,13 @@ function headingTabindex() {
 // design.css defines for light and dark (light-dark()); no <b>/<i>/<s>
 // tags, so feed readers see plain, correct code. Astro already emits
 // tabindex="0" and overflow-x on the <pre>.
+//
+// Two posts whose addresses collide (twin.md and twin/index.md, or names
+// the slugger maps to the same slug) stop the build and both files are
+// named, instead of one quietly replacing the other with a warning.
 export default defineConfig({
 	site: "https://www.codeserious.com",
+	prerenderConflictBehavior: "error",
 	markdown: {
 		processor: unified({ smartypants: false, rehypePlugins: [headingTabindex] }),
 		shikiConfig: { theme: "css-variables" },

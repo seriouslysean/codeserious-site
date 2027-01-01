@@ -2,9 +2,11 @@
 	"name": "codeserious.com",
 	"version": "2.1.2",
 	"description": "Website for codeserious.com.",
+	"type": "module",
 	"scripts": {
 		"build": "astro build",
 		"dev": "astro dev",
+		"test": "node --test",
 		"lint": "oxlint ."
 	},
 	"repository": {

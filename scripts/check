@@ -14,5 +14,5 @@ step() {
 }
 # The packages package-lock.json names, as CI installs them: a new worktree has none, and after a merge the old ones can be here.
 [ node_modules/.package-lock.json -nt package-lock.json ] || step packages npm ci || exit 1
-for script in lint build; do step "$script" npm run --silent "$script"; done
+for script in lint test build; do step "$script" npm run --silent "$script"; done
 exit "$status"

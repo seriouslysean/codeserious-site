@@ -1,16 +1,17 @@
+import { readdirSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import { getCollection, type CollectionEntry } from "astro:content";
+import {
+	allTags,
+	postSlug,
+	postsForTag,
+	publishProblems,
+	tagSlug,
+} from "./publishable";
 
 export type Post = CollectionEntry<"posts">;
 
-// A post file whose name repeats its folder (automatic-version-bumps/
-// automatic-version-bumps.md) keeps the old address, which drops the repeat.
-export function postSlug(entry: Post): string {
-	const parts = entry.id.split("/");
-	if (parts.length > 1 && parts[parts.length - 1] === parts[parts.length - 2]) {
-		parts.pop();
-	}
-	return parts.join("/");
-}
+export { allTags, postSlug, postsForTag, tagSlug };
 
 export function postUrl(entry: Post): string {
 	return `/blog/${postSlug(entry)}/`;
@@ -23,14 +24,33 @@ export function transitionName(entry: Post): string {
 	return `post-${postSlug(entry).replaceAll("/", "-")}`;
 }
 
+// Every markdown file in the posts folder, in any letter case: the content
+// loader reads only lower-case .md, so this is how a .MD gets found and
+// reported instead of being left out without a word.
+function postFiles(): string[] {
+	const root = "src/content/posts";
+	return readdirSync(root, { recursive: true, withFileTypes: true })
+		.filter((entry) => entry.isFile() && /\.md$/i.test(entry.name))
+		.map((entry) => {
+			const path = relative(root, join(entry.parentPath, entry.name));
+			return `${root}/${path.split(sep).join("/")}`;
+		});
+}
+
 // Drafts are left out of a normal build, and shown while writing
 // locally (dev server, or BUILD_DRAFTS=true), as the old site did.
 export async function getPosts(): Promise<Post[]> {
 	const includeDrafts = import.meta.env.DEV || process.env.BUILD_DRAFTS === "true";
-	const posts = await getCollection("posts");
-	return posts
-		.filter((post) => includeDrafts || !post.data.draft)
-		.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime());
+	const posts = (await getCollection("posts")).filter(
+		(post) => includeDrafts || !post.data.draft,
+	);
+	const problems = publishProblems(posts, postFiles());
+	if (problems.length > 0) {
+		throw new Error(
+			`Posts cannot be published:\n${problems.map((problem) => `  - ${problem}`).join("\n")}`,
+		);
+	}
+	return posts.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 export function formatDate(date: Date): string {
@@ -52,22 +72,4 @@ export function excerpt(post: Post): string {
 		return post.data.description;
 	}
 	return post.data.title;
-}
-
-// Tag addresses are slugified the way the old site did: lower case,
-// anything that is not a letter, digit or hyphen becomes a hyphen.
-// "Web Dev" is /tags/web-dev/, "c#" is /tags/c/, "c/c++" is /tags/c-c/.
-export function tagSlug(tag: string): string {
-	return tag
-		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
-		.replace(/^-+|-+$/g, "");
-}
-
-export function allTags(posts: Post[]): string[] {
-	return [...new Set(posts.flatMap((post) => post.data.tags))].toSorted();
-}
-
-export function postsForTag(posts: Post[], tag: string): Post[] {
-	return posts.filter((post) => post.data.tags.includes(tag));
 }

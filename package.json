@@ -26,7 +26,7 @@
 	"homepage": "https://github.com/seriouslysean/codeserious-site#readme",
 	"devDependencies": {
 		"@astrojs/markdown-remark": "^7.4.0",
-		"astro": "^7.5.3",
+		"astro": "^7.5.4",
 		"oxlint": "^1.100.0"
 	}
 }

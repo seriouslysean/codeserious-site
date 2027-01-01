@@ -5,6 +5,7 @@ export interface PublishablePost {
 	id: string;
 	filePath: string;
 	body?: string;
+	rendered?: { html?: string } | null;
 	data: { tags: string[] };
 }
 
@@ -56,6 +57,12 @@ export function publishProblems(posts: PublishablePost[], files: string[] = []):
 	for (const post of ordered) {
 		if (!post.body?.trim()) {
 			problems.push(`${post.filePath}: no text after the front matter`);
+		} else if (post.rendered && !post.rendered.html?.trim()) {
+			// A body can be there and still render to nothing, as with a
+			// lone reference definition; the feed would fail on it later.
+			problems.push(
+				`${post.filePath}: the text after the front matter renders to no HTML`,
+			);
 		}
 
 		const address = postSlug(post);

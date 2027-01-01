@@ -8,8 +8,14 @@ import {
 	tagSlug,
 } from "../src/lib/publishable.ts";
 
-function post(id, { body = "Some text.", tags = [] } = {}) {
-	return { id, filePath: `src/content/posts/${id}.md`, body, data: { tags } };
+function post(id, { body = "Some text.", tags = [], html = "<p>Some text.</p>" } = {}) {
+	return {
+		id,
+		filePath: `src/content/posts/${id}.md`,
+		body,
+		rendered: { html },
+		data: { tags },
+	};
 }
 
 test("posts that can be published raise no problems", () => {
@@ -33,12 +39,21 @@ test("a file ending in .MD is named, since the loader never reads it", () => {
 
 test("a post with no text after the front matter is named", () => {
 	const problems = publishProblems(
-		[post("2023/empty", { body: "" }), post("2023/blank", { body: " \n\t" })],
+		[post("2023/empty", { body: "", html: "" }), post("2023/blank", { body: " \n\t", html: "" })],
 		[],
 	);
 	assert.equal(problems.length, 2);
 	assert.match(problems[0], /^src\/content\/posts\/2023\/blank\.md: no text/);
 	assert.match(problems[1], /^src\/content\/posts\/2023\/empty\.md: no text/);
+});
+
+test("a post whose text renders to no HTML is named", () => {
+	const problems = publishProblems(
+		[post("2023/ref", { body: "[ref]: /target", html: "" })],
+		[],
+	);
+	assert.equal(problems.length, 1);
+	assert.match(problems[0], /^src\/content\/posts\/2023\/ref\.md: .*renders to no HTML/);
 });
 
 test("a tag with no address is named with its post", () => {
